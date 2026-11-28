@@ -354,6 +354,7 @@ include __DIR__ . '/inc/layout_head.php';
                                     'aqayepardakht' => $textbotlang['panel']['userMethodAqayePardakht'],
                                     'plisio' => 'Plisio',
                                     'nowpayment' => 'NowPayment',
+                                    'tetra98' => 'TetraPay', // [tetra98]
                                     'Tronado' => 'Tronado',
                                     'Star Telegram' => $textbotlang['panel']['userMethodTelegramStar'],
                                     'Currency Rial 1' => $textbotlang['panel']['userMethodRial1'],
