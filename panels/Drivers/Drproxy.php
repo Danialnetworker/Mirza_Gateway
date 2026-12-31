@@ -118,6 +118,9 @@ class DrproxyPanelDriver extends BasePanelDriver
         if ($m == 'smartRenew') {   // [smart-renew] same rule as panels.php (0.9.4)
             $m = ((int) ($du_sr['expire'] ?? 0) > 0 && (int) $du_sr['expire'] < time()) ? 'resetVolumeTime' : 'addTimeConvertVolume';
         }
+        if ($m == 'resetTimeConvertVolume') {   // [renew-100] 1.0.0: usage reset, time from today, leftover volume kept
+            $m = 'resetTimeAddVolume';                // = this driver's resetTimeAddVolume
+        }
         if ($m == 'resetVolumeTime') {                       // new volume + new time, usage 0
             $r = $call('renew', array('data_limit_gb' => (int) ceil($gb), 'days' => $days));
         } elseif ($m == 'resetTimeAddVolume') {              // new window from today, leftover volume kept
